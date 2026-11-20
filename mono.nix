@@ -188,6 +188,7 @@
     nautilus
     obs-studio
     php
+    protontricks
     resources
     snapshot
     spotify
