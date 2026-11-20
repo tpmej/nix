@@ -198,6 +198,7 @@
     vlc
     vscode
     wget
+    xpadneo
     
 		# Update script:
     (writeShellScriptBin "update" ''
