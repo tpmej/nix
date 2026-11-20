@@ -184,6 +184,7 @@
     gnome-text-editor
     go
     keypunch
+    linuxKernel.packages.linux_zen.xpadneo
     micro
     nautilus
     obs-studio
@@ -198,7 +199,6 @@
     vlc
     vscode
     wget
-    xpadneo
     
 		# Update script:
     (writeShellScriptBin "update" ''
