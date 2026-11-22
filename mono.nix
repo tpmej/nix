@@ -55,15 +55,18 @@
   virtualisation.libvirtd.enable = true;
   
   # Bluetooth.
-  hardware.bluetooth = {
-    enable = true;
-    powerOnBoot = true;
-    settings = {
-      General = {
-        Experimental = true;
-      };
-    };
-  };
+  hardware = {
+		bluetooth = {
+		  enable = true;
+		  powerOnBoot = true;
+		  settings = {
+		    General = {
+		      Experimental = true;
+		    };
+		  };
+		};
+		xpadneo.enable = true;
+	};
   
   # Timezone.
   time.timeZone = "Europe/Warsaw";
@@ -184,7 +187,6 @@
     gnome-text-editor
     go
     keypunch
-    linuxKernel.packages.linux_zen.xpadneo
     micro
     nautilus
     obs-studio
