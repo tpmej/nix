@@ -162,6 +162,7 @@
   programs = {
   		firefox.enable = true;
   		steam.enable = true;
+  		gamescope.enable = true;
   	};
 
   # Packages.
