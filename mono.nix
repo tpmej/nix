@@ -153,39 +153,21 @@
   programs = {
     firefox.enable = true;
     steam.enable = true;
-    gamescope.enable = true;
+    virt-manager.enable = true;
+    gamemode.enable = true;
   };
 
   # Packages.
   environment.systemPackages = with pkgs; [
-    baobab
-    blanket
     btop
-    collision
-    dconf-editor
-    dialect
     discord
     fastfetch
-    fragments
     git
-    gnome-boxes
-    gnome-calculator
-    gnome-calendar
-    gnome-clocks
-    gnome-connections
-    gnome-console
-    gnome-disk-utility
-    gnome-logs
-    gnome-text-editor
     go
-    keypunch
     micro
-    nautilus
     obs-studio
     php
     protontricks
-    resources
-    snapshot
     spotify
     sqlite
     tldr
@@ -193,6 +175,15 @@
     vlc
     vscode
     wget
+
+    kdePackages.filelight
+    kdePackages.kalk
+    kdePackages.kclock
+    kdePackages.krdc
+    kdePackages.ksystemlog
+    kdePackages.ktorrent
+    kdePackages.ktouch
+    kdePackages.partitionmanager
     
     # Update script:
     (writeShellScriptBin "update" ''
@@ -217,8 +208,8 @@
       sudo nixos-rebuild switch --flake .#nixos
       sudo git add -A
       sudo git diff --cached --quiet || sudo git commit -m "update"
-      '')
-    ];
+    '')
+  ];
   
   # Flatpak. 
   services.flatpak = {
