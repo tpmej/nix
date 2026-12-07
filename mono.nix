@@ -139,14 +139,24 @@
 
   # Exclude slop.
   environment.plasma6.excludePackages = with pkgs.kdePackages; [
-    plasma-browser-integration # Wtyczka/integracja z przeglądarkami
+    akonadi
+    akonadi-calendar
+    akonadi-contacts
+    akonadi-import-wizard
+    akonadi-mime
+    akonadi-search
+    baloo-widgets
+    discover
     elisa
     gwenview
-    okular
     khelpcenter
-    baloo-widgets
+    kmail
+    kontact
     kwalletmanager
-    discover
+    merkuro
+    okular
+    plasma-browser-integration # Wtyczka/integracja z przeglądarkami
+    qrca
   ];
 
   # Programs enable.
