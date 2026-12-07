@@ -170,7 +170,6 @@
   # Packages.
   environment.systemPackages = with pkgs; [
     btop
-    discord
     fastfetch
     git
     go
@@ -182,6 +181,7 @@
     sqlite
     tldr
     tree
+    vesktop
     vlc
     vscode
     wget
