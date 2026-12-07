@@ -110,31 +110,44 @@
   };
   
   # KDE Plasma 6 DE.
+  # SSDM
   services = {
-    displayManager = {
-      sddm = {
-        enable = true;
-        wayland.enable = true; # Ekran logowania na Waylandzie
-        theme = "breeze"; # Ciemny/jasny motyw ekranu logowania
-        # autoLogin.enable = true; # Odkomentuj, jak nie chcesz wpisywać hasła przy starcie
-        # autoLogin.user = "admin";
-      };
-      # defaultSession = "plasma"; # Wymusza sesję Wayland (domyślne w Plasma 6)
+    displayManager.sddm = {
+      enable = true;
+      wayland.enable = true;
     };
 
+    # DE.
     desktopManager.plasma6 = {
       enable = true;
-      enableQt5Integration = true; # Lepszy wygląd starszych apek Qt5 w Plasma 6
+      enableQt5Integration = true;
     };
 
-    # Przydatne usługi systemowe wokół Plasmy:
-    printing.enable = false; # Drukarki (CUPS)
-    power-profiles-daemon.enable = true; # Suwak wydajności baterii w pasku Plasmy (Oszczędzanie / Zbalansowany / Wydajność)
-    upower.enable = true; # Odczyt stanu baterii i zasilania
-    fwupd.enable = true; # Aktualizacje firmware/BIOS prosto z KDE Discover (opcjonalne)
-    gvfs.enable = true; # Montowanie pendrive'ów, telefonów (MTP) i udziałów sieciowych w Dolphinie
-    tumbler.enable = true; # Miniaturki plików w menedżerze plików
+    # Plasma system functions.
+    printing.enable = false;
+    power-profiles-daemon.enable = true;
+    upower.enable = true;
+    gvfs.enable = true;
+    tumbler.enable = true;
   };
+
+  # Screen sharing.
+  xdg.portal = {
+    enable = true;
+    extraPortals = [ pkgs.kdePackages.xdg-desktop-portal-kde ];
+  };
+
+  # Exclude slop.
+  environment.plasma6.excludePackages = with pkgs.kdePackages; [
+    plasma-browser-integration # Wtyczka/integracja z przeglądarkami
+    elisa
+    gwenview
+    okular
+    khelpcenter
+    baloo-widgets
+    kwalletmanager
+    discover
+  ];
 
   # Programs enable.
   programs = {
