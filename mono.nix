@@ -204,16 +204,29 @@
     wget
     
 		# Update script:
-    (writeShellScriptBin "update" ''
-    #!/usr/bin/env bash
-    set -euo pipefail
-    flatpak update -y     
-    cd /etc/nixos  
-    sudo nix flake update 
-    sudo git add -A
-    sudo git diff --cached --quiet || sudo git commit -m "update" 
-    sudo nixos-rebuild switch --flake .#nixos
-    '')
+		(writeShellScriptBin "update" ''
+			#!/usr/bin/env bash
+			set -euo pipefail
+
+			sudo -v
+
+			(
+				while true; do
+				  sudo -n true
+				  sleep 50
+				done
+			) 2>/dev/null &
+			KEEPALIVE_PID=$!
+
+			trap 'kill "$KEEPALIVE_PID" 2>/dev/null || true' EXIT
+
+			flatpak update -y
+			cd /etc/nixos
+			sudo nix flake update
+			sudo nixos-rebuild switch --flake .#nixos
+			sudo git add -A
+			sudo git diff --cached --quiet || sudo git commit -m "update"
+		'')
     ];
   
   # Flatpak. 
