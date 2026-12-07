@@ -24,20 +24,20 @@
   
   # Hardware.
   hardware = {
-  		cpu.amd.updateMicrocode = true; # Replace 'amd' w/ 'intel' if you've got Intel CPU.
-  		graphics = {
-    		enable = true;
-    		enable32Bit = true;
-    		extraPackages = with pkgs; [
-      		rocmPackages.clr
-    		];
-  		};
-  	};
+    cpu.amd.updateMicrocode = true; # Replace 'amd' w/ 'intel' if you've got Intel CPU.
+    graphics = {
+      enable = true;
+      enable32Bit = true;
+      extraPackages = with pkgs; [
+      rocmPackages.clr
+      ];
+    };
+  };
   
   # Networking.
   networking = {
-  		networkmanager.enable = true;
- 		hostName = "nixos"; # Hostname.
+    networkmanager.enable = true;
+    hostName = "nixos"; # Hostname.
   };
   
   # Audio.
@@ -56,28 +56,28 @@
   
   # Bluetooth.
   hardware = {
-		bluetooth = {
-		  enable = true;
-		  powerOnBoot = true;
-		  settings = {
-		    General = {
-		      Experimental = true;
-		    };
-		  };
-		};
-		xpadneo.enable = true;
-	};
+    bluetooth = {
+      enable = true;
+      powerOnBoot = true;
+      settings = {
+        General = {
+          Experimental = true;
+        };
+      };
+    };
+    xpadneo.enable = true;
+  };
   
   # Timezone.
   time.timeZone = "Europe/Warsaw";
   
   # Locale.
   i18n = {
-  		defaultLocale = "en_IE.UTF-8";
-  		supportedLocales = [
-    		"en_IE.UTF-8/UTF-8"
-  		];
-  	};
+    defaultLocale = "en_IE.UTF-8";
+    supportedLocales = [
+      "en_IE.UTF-8/UTF-8"
+    ];
+  };
   
   # Keyboard layout.
   console.keyMap = "pl2";
@@ -109,61 +109,39 @@
     histSize = 10000;
   };
   
-  # GNOME DE.
-  services= { 
-  		displayManager.gdm.enable = true;
-  		desktopManager.gnome.enable = true;	
-  		printing.enable = false;
-  		gnome = {
-  			core-apps.enable = false;
-  			core-developer-tools.enable = false;
-  			games.enable = false;
-  		};
-  	};
-  	
-  environment.gnome.excludePackages = with pkgs; [
-    gnome-tour 
-    gnome-user-docs 
-  ];
-  
-	# Dconf.
-  programs.dconf = {
-  enable = true;
-		profiles.user.databases = [
-		  {
-		    settings = {
-		      # Interface configuration.
-		      "org/gnome/desktop/interface" = {
-		        color-scheme = "prefer-dark";
-		        accent-color = "yellow";
-		      };
-		      # Mouse acceleration profile set 2 flat.
-		      "org/gnome/desktop/peripherals/mouse" = {
-		        accel-profile = "flat";
-		      };
-		      # Gnome-text-editor settings.
-		      "org/gnome/text-editor" = {
-		        show-line-numbers = true;
-		        highlight-current-line = true;
-		        show-map = true;
-		        tab-width = lib.gvariant.mkInt32 2;
-		      };
-		      # Wallpaper.
-		      "org/gnome/desktop/background" = {
-		        picture-uri = "file://${./wallpaper.jpg}";
-		        picture-uri-dark = "file://${./wallpaper.jpg}";
-		      };
-		    };
-		  }
-		];
-	};
+  # KDE Plasma 6 DE.
+  services = {
+    displayManager = {
+      sddm = {
+        enable = true;
+        wayland.enable = true; # Ekran logowania na Waylandzie
+        theme = "breeze"; # Ciemny/jasny motyw ekranu logowania
+        # autoLogin.enable = true; # Odkomentuj, jak nie chcesz wpisywać hasła przy starcie
+        # autoLogin.user = "admin";
+      };
+      # defaultSession = "plasma"; # Wymusza sesję Wayland (domyślne w Plasma 6)
+    };
+
+    desktopManager.plasma6 = {
+      enable = true;
+      enableQt5Integration = true; # Lepszy wygląd starszych apek Qt5 w Plasma 6
+    };
+
+    # Przydatne usługi systemowe wokół Plasmy:
+    printing.enable = false; # Drukarki (CUPS)
+    power-profiles-daemon.enable = true; # Suwak wydajności baterii w pasku Plasmy (Oszczędzanie / Zbalansowany / Wydajność)
+    upower.enable = true; # Odczyt stanu baterii i zasilania
+    fwupd.enable = true; # Aktualizacje firmware/BIOS prosto z KDE Discover (opcjonalne)
+    gvfs.enable = true; # Montowanie pendrive'ów, telefonów (MTP) i udziałów sieciowych w Dolphinie
+    tumbler.enable = true; # Miniaturki plików w menedżerze plików
+  };
 
   # Programs enable.
   programs = {
-  		firefox.enable = true;
-  		steam.enable = true;
-  		gamescope.enable = true;
-  	};
+    firefox.enable = true;
+    steam.enable = true;
+    gamescope.enable = true;
+  };
 
   # Packages.
   environment.systemPackages = with pkgs; [
@@ -203,41 +181,41 @@
     vscode
     wget
     
-		# Update script:
-		(writeShellScriptBin "update" ''
-			#!/usr/bin/env bash
-			set -euo pipefail
+    # Update script:
+    (writeShellScriptBin "update" ''
+      #!/usr/bin/env bash
+      set -euo pipefail
 
-			sudo -v
+      sudo -v
 
-			(
-				while true; do
-				  sudo -n true
-				  sleep 50
-				done
-			) 2>/dev/null &
-			KEEPALIVE_PID=$!
+      (
+        while true; do
+        sudo -n true
+        sleep 50
+        done
+      ) 2>/dev/null &
+      KEEPALIVE_PID=$!
 
-			trap 'kill "$KEEPALIVE_PID" 2>/dev/null || true' EXIT
+      trap 'kill "$KEEPALIVE_PID" 2>/dev/null || true' EXIT
 
-			flatpak update -y
-			cd /etc/nixos
-			sudo nix flake update
-			sudo nixos-rebuild switch --flake .#nixos
-			sudo git add -A
-			sudo git diff --cached --quiet || sudo git commit -m "update"
-		'')
+      flatpak update -y
+      cd /etc/nixos
+      sudo nix flake update
+      sudo nixos-rebuild switch --flake .#nixos
+      sudo git add -A
+      sudo git diff --cached --quiet || sudo git commit -m "update"
+      '')
     ];
   
   # Flatpak. 
-	services.flatpak = {
-		enable = true;
-		uninstallUnmanaged = true;
-		packages = [
-				"org.vinegarhq.Sober"
-				"org.jdownloader.JDownloader"
-		];
-	};
+  services.flatpak = {
+    enable = true;
+    uninstallUnmanaged = true;
+    packages = [
+      "org.vinegarhq.Sober"
+      "org.jdownloader.JDownloader"
+    ];
+  };
 
   # System state version.
   system.stateVersion = "26.05";
