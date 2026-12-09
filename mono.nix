@@ -226,6 +226,7 @@
     enable = true;
     uninstallUnmanaged = true;
     packages = [
+      "com.epicgames.launcher"
       "org.vinegarhq.Sober"
       "org.jdownloader.JDownloader"
     ];
