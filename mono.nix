@@ -109,13 +109,22 @@
     histSize = 10000;
   };
   
+  # Greeter.
+  services.greetd = {
+    enable = true;
+    settings = {
+      default_session = {
+        command = "${pkgs.tuigreet}/bin/tuigreet --remember --user-menu --cmd startplasma-wayland";
+        user = "greeter";
+      };
+    };
+  };
+
   # KDE Plasma 6 DE.
   # SSDM
   services = {
-    displayManager.sddm = {
-      enable = true;
-      wayland.enable = true;
-    };
+    displayManager.sddm.enable = false;
+
 
     # DE.
     desktopManager.plasma6 = {
