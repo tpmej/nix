@@ -189,6 +189,11 @@
     host = "0.0.0.0";
     port = 1111;
     openFirewall = true;
+
+    environmentVariables = {
+      OLLAMA_KEEP_ALIVE = "5m";
+      OLLAMA_FLASH_ATTENTION = "1";
+    };
   };
 
   # Open Web UI
