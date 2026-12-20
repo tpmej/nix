@@ -212,25 +212,50 @@
     (writeShellScriptBin "update" ''
       #!/usr/bin/env bash
       set -euo pipefail
+
       sudo -v
       (
         while true; do
-        sudo -n true
-        sleep 50
+          sudo -n true
+          sleep 50
         done
       ) 2>/dev/null &
       KEEPALIVE_PID=$!
       trap 'kill "$KEEPALIVE_PID" 2>/dev/null || true' EXIT
-      flatpak update -y
+
+      clear
       cd /etc/nixos
-      sudo nix flake update
-      sudo nixos-rebuild switch --flake .#nixos
+
       sudo git add -A
-      sudo git diff --cached --quiet || sudo git commit -m "update"
+      sudo git commit -m "b4update $(date '+%Y-%m-%d %H:%M')"
+
+      topgrade
+
+      sudo git add -A
+      sudo git commit -m "update $(date '+%Y-%m-%d %H:%M')"
     '')
 
     # Sweep script:
+    (writeShellScriptBin "sweep" ''
+      #!/usr/bin/env bash
+      set -euo pipefail
 
+      sudo -v
+            (
+        while true; do
+          sudo -n true
+          sleep 50
+        done
+      ) 2>/dev/null &
+      KEEPALIVE_PID=$!
+      trap 'kill "$KEEPALIVE_PID" 2>/dev/null || true' EXIT
+
+      sudo nix-env --profile /nix/var/nix/profiles/system --delete-generations +3
+      sudo nix-collect-garbage
+      sudo nix-store --optimise
+      flatpak uninstall --unused -y
+      sudo journalctl --vacuum-time=7d
+    '')
   ];
   
   # Flatpak. 
