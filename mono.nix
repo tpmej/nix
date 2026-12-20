@@ -181,7 +181,7 @@
 
   services.ollama = {
     enable = true;
-    acceleration = "rocm";
+    package = pkgs.ollama-rocm;
     loadModels = [ "dolphin3:8b" ];
 
     host = "0.0.0.0";
