@@ -184,7 +184,7 @@
   services.ollama = {
     enable = true;
     package = pkgs.ollama-rocm;
-    loadModels = [ "dolphin3:8b" ];
+    loadModels = [ "huihui_ai/qwen3-abliterated:8b" ];
 
     host = "0.0.0.0";
     port = 1111;
