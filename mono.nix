@@ -179,6 +179,16 @@
     gamemode.enable = true;
   };
 
+  services.ollama = {
+    enable = true;
+    acceleration = "rocm";
+    loadModels = [ "dolphin3:8b" ];
+
+    host = "0.0.0.0";
+    port = 1111;
+    openFirewall = true;
+  };
+
   # Packages.
   environment.systemPackages = with pkgs; [
     btop
