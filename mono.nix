@@ -227,12 +227,13 @@
       cd /etc/nixos
 
       sudo git add -A
-      sudo git commit -m "b4update $(date '+%Y-%m-%d %H:%M')"
+      sudo git commit --allow-empty -m "b4update $(date '+%Y-%m-%d %H:%M')"
 
       topgrade
 
+      @echo off
       sudo git add -A
-      sudo git commit -m "update $(date '+%Y-%m-%d %H:%M')"
+      sudo git commit --allow-empty -q -m "update $(date '+%Y-%m-%d %H:%M')"
     '')
 
     # Sweep script:
@@ -262,7 +263,7 @@
       set -euo pipefail
 
       sudo -v
-            (
+      (
         while true; do
           sudo -n true
           sleep 50
@@ -272,8 +273,8 @@
       trap 'kill "$KEEPALIVE_PID" 2>/dev/null || true' EXIT
 
       cd /etc/nixos
-      git add -A
-      sudo git commit -m "push $(date '+%Y-%m-%d %H:%M')"
+      sudo git add -A
+      sudo git commit --allow-empty -q -m "push $(date '+%Y-%m-%d %H:%M')"
       sudo git push origin main
     '')
   ];
