@@ -199,7 +199,8 @@
     openFirewall = true; # potrzebne tylko jak zostawisz host = "0.0.0.0"
 
     environment = {
-      OLLAMA_API_BASE_URL = "http://127.0.0.1:11435"; # wskazuje na Twój port Ollamy
+      OLLAMA_BASE_URL = "http://127.0.0.1:1111";
+      OLLAMA_API_BASE_URL = "http://127.0.0.1:1111";
       ANONYMIZED_TELEMETRY = "False";
     };
   };
