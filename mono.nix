@@ -252,9 +252,29 @@
 
       sudo nix-env --profile /nix/var/nix/profiles/system --delete-generations +3
       sudo nix-collect-garbage
-      sudo nix-store --optimise
       flatpak uninstall --unused -y
       sudo journalctl --vacuum-time=7d
+    '')
+
+    # Commit script:
+    (writeShellScriptBin "commit" ''
+      #!/usr/bin/env bash
+      set -euo pipefail
+
+      sudo -v
+            (
+        while true; do
+          sudo -n true
+          sleep 50
+        done
+      ) 2>/dev/null &
+      KEEPALIVE_PID=$!
+      trap 'kill "$KEEPALIVE_PID" 2>/dev/null || true' EXIT
+
+      cd /etc/nixos
+      git add -A
+      sudo git commit -m "push $(date '+%Y-%m-%d %H:%M')"
+      sudo git push origin main
     '')
   ];
   
