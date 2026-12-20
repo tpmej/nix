@@ -179,6 +179,8 @@
     gamemode.enable = true;
   };
 
+  # AI
+  # Ollama
   services.ollama = {
     enable = true;
     package = pkgs.ollama-rocm;
@@ -187,6 +189,19 @@
     host = "0.0.0.0";
     port = 1111;
     openFirewall = true;
+  };
+
+  # Open Web UI
+  services.open-webui = {
+    enable = true;
+    host = "0.0.0.0"; # albo "127.0.0.1" jeśli chcesz tylko na tym kompie
+    port = 8080;      # port dla przeglądarki (np. 8080 albo 3000)
+    openFirewall = true; # potrzebne tylko jak zostawisz host = "0.0.0.0"
+
+    environment = {
+      OLLAMA_API_BASE_URL = "http://127.0.0.1:11435"; # wskazuje na Twój port Ollamy
+      ANONYMIZED_TELEMETRY = "False";
+    };
   };
 
   # Packages.
