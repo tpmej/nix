@@ -1,8 +1,11 @@
 {config, pkgs, inputs, lib, ...}: 
 
 {
-  # Enable flakes.
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];  
+  # Enable flakes and auto store optimisation.
+  nix.settings = {
+    experimental-features = [ "nix-command" "flakes" ];
+    auto-optimise-store = true;
+  };
   # Allow unfree.
   nixpkgs.config.allowUnfree = true;
 
@@ -10,7 +13,7 @@
   boot.loader = {
     systemd-boot = {
       enable = true;
-      configurationLimit = 50; # This limit is very high. Consider lowering, however unnecessary.
+      configurationLimit = 10; # Consider changing, however unnecessary.
     };
     efi.canTouchEfiVariables = true;
     timeout = 0; # Hold [SPACE] when booting to boot the generation menu.
@@ -98,6 +101,14 @@
       "kvm"
       "libvirtd"
     ];
+  };
+
+  # Nix Helper.
+  programs.nh = {
+    enable = true;
+    clean.enable = true;
+    clean.extraArgs = "--keep-since 3d --keep 3";
+    flake = "/etc/nixos";
   };
   
   # Zsh
@@ -208,9 +219,7 @@
     (writeShellScriptBin "update" ''
       #!/usr/bin/env bash
       set -euo pipefail
-
       sudo -v
-
       (
         while true; do
         sudo -n true
@@ -218,9 +227,7 @@
         done
       ) 2>/dev/null &
       KEEPALIVE_PID=$!
-
       trap 'kill "$KEEPALIVE_PID" 2>/dev/null || true' EXIT
-
       flatpak update -y
       cd /etc/nixos
       sudo nix flake update
@@ -228,6 +235,9 @@
       sudo git add -A
       sudo git diff --cached --quiet || sudo git commit -m "update"
     '')
+
+    # Sweep script:
+
   ];
   
   # Flatpak. 
