@@ -102,14 +102,6 @@
       "libvirtd"
     ];
   };
-
-  # Nix Helper.
-  programs.nh = {
-    enable = true;
-    clean.enable = true;
-    clean.extraArgs = "--keep-since 3d --keep 3";
-    flake = "/etc/nixos";
-  };
   
   # Zsh
   programs.zsh = {
@@ -193,7 +185,10 @@
     fastfetch
     git
     go
+    gum
     micro
+    nix-output-monitor
+    nvd
     obs-studio
     php
     protontricks
@@ -234,6 +229,51 @@
       sudo nixos-rebuild switch --flake .#nixos
       sudo git add -A
       sudo git diff --cached --quiet || sudo git commit -m "update"
+    '')
+
+    (writeShellScriptBin "update2" ''
+      #!/usr/bin/env bash
+      set -euo pipefail
+
+      sudo -v
+      (
+        while true; do
+          sudo -n true
+          sleep 50
+        done
+      ) 2>/dev/null &
+      KEEPALIVE_PID=$!
+      trap 'kill "$KEEPALIVE_PID" 2>/dev/null || true' EXIT
+
+      step() {
+        gum style --border rounded --padding "0 2" --border-foreground 212 "$1"
+      }
+
+      step "1/4 Flatpak update"
+      gum spin --spinner dot --title "Aktualizuję flatpaki..." -- flatpak update -y
+
+      cd /etc/nixos
+
+      step "2/4 Flake update"
+      gum spin --spinner line --title "Aktualizuję flake.lock..." -- sudo nix flake update
+
+      step "3/4 NixOS rebuild"
+      # --log-format internal-json + nom daje ładne drzewko (jak wywali się na jsonie, użyj zwykłego rebuilda)
+      sudo nixos-rebuild switch --flake .#nixos --log-format internal-json 2>&1 | nom --json
+
+      echo ""
+      gum style --foreground 245 "Diff generacji:"
+      nvd diff /nix/var/nix/profiles/system-*-link | tail -n 30 || true
+
+      step "4/4 Git commit"
+      sudo git add -A
+      if sudo git diff --cached --quiet; then
+        gum style --foreground 240 "Brak zmian w /etc/nixos do commitowania."
+      else
+        MSG="update $(date '+%Y-%m-%d %H:%M')"
+        sudo git commit -m "$MSG"
+        gum style --foreground 82 "Zacommitowano: $MSG"
+      fi
     '')
 
     # Sweep script:
