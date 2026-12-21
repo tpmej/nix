@@ -225,6 +225,7 @@
     fastfetch
     git
     go
+    lutris
     micro
     obs-studio
     php
