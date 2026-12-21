@@ -179,8 +179,8 @@
     gamemode.enable = true;
   };
 
-  # AI
-  # Ollama
+  # AI.
+  # Ollama.
   services.ollama = {
     enable = true;
     package = pkgs.ollama-rocm;
@@ -190,10 +190,19 @@
     port = 1111;
     openFirewall = true;
 
+    rocmOverrideGfx = "11.0.2";
+
     environmentVariables = {
       OLLAMA_KEEP_ALIVE = "5m";
       OLLAMA_FLASH_ATTENTION = "1";
+      OLLAMA_VULKAN = "0";
+      HIP_VISIBLE_DEVICES = "0";
     };
+  };
+
+  systemd.services.ollama = {
+    after = [ "network-online.target" "systemd-udev-settle.service" ];
+    wants = [ "network-online.target" "systemd-udev-settle.service" ];
   };
 
   # Open Web UI
