@@ -221,11 +221,11 @@
 
   # Packages.
   environment.systemPackages = with pkgs; [
+    bottles
     btop
     fastfetch
     git
     go
-    lutris
     micro
     obs-studio
     php
