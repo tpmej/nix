@@ -51,11 +51,10 @@
     (pkgs.writeShellScriptBin "ai-on" ''
       set -e
       sudo systemctl start ollama open-webui
-      echo "AI włączone (Ollama: 11434, WebUI: 1111)"
+      echo "Ollama: 11434, WebUI: 1111"
     '')
     (pkgs.writeShellScriptBin "ai-off" ''
       sudo systemctl stop open-webui ollama
-      echo "AI wyłączone"
     '')
     (pkgs.writeShellScriptBin "ai-status" ''
       systemctl status --no-pager ollama open-webui

@@ -179,46 +179,6 @@
     gamemode.enable = true;
   };
 
-  # AI.
-  # Ollama.
-  services.ollama = {
-    enable = true;
-    package = pkgs.ollama-rocm;
-    loadModels = [ "huihui_ai/qwen3-abliterated:8b" ];
-
-    host = "0.0.0.0";
-    port = 1111;
-    openFirewall = true;
-
-    rocmOverrideGfx = "11.0.2";
-
-    environmentVariables = {
-      OLLAMA_KEEP_ALIVE = "5m";
-      OLLAMA_FLASH_ATTENTION = "1";
-      OLLAMA_VULKAN = "0";
-      HIP_VISIBLE_DEVICES = "0";
-    };
-  };
-
-  systemd.services.ollama = {
-    after = [ "network-online.target" "systemd-udev-settle.service" ];
-    wants = [ "network-online.target" "systemd-udev-settle.service" ];
-  };
-
-  # Open Web UI
-  services.open-webui = {
-    enable = true;
-    host = "0.0.0.0"; # albo "127.0.0.1" jeśli chcesz tylko na tym kompie
-    port = 8080;      # port dla przeglądarki (np. 8080 albo 3000)
-    openFirewall = true; # potrzebne tylko jak zostawisz host = "0.0.0.0"
-
-    environment = {
-      OLLAMA_BASE_URL = "http://127.0.0.1:1111";
-      OLLAMA_API_BASE_URL = "http://127.0.0.1:1111";
-      ANONYMIZED_TELEMETRY = "False";
-    };
-  };
-
   # Packages.
   environment.systemPackages = with pkgs; [
     bottles
