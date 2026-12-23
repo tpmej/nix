@@ -1,4 +1,6 @@
-{ config, pkgs, lib, ... }:{
+{ config, pkgs, lib, ... }:
+{
+  # AI.
   # Ollama.
   services.ollama = {
     enable = true;
