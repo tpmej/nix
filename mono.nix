@@ -177,6 +177,10 @@
     steam.enable = true;
     virt-manager.enable = true;
     gamemode.enable = true;
+    obs-studio = {
+      enable = true;
+      enableVirtualCamera = true;
+    };
   };
 
   # Packages.
@@ -187,7 +191,6 @@
     git
     go
     micro
-    obs-studio
     php
     protontricks
     spotify
