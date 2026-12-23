@@ -11,6 +11,7 @@
       modules = [
         ./hardware-configuration.nix
         ./mono.nix
+        ./ai.nix
         nix-flatpak.nixosModules.nix-flatpak
       ];
     };

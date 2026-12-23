@@ -248,7 +248,8 @@
     kdePackages.ktorrent
     kdePackages.ktouch
     kdePackages.partitionmanager
-    
+
+    # Scripts:
     # Update script:
     (writeShellScriptBin "update" ''
       #!/usr/bin/env bash
