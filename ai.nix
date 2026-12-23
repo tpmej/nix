@@ -1,4 +1,4 @@
-# AI.
+{ config, pkgs, lib, ... }:{
   # Ollama.
   services.ollama = {
     enable = true;
@@ -59,3 +59,4 @@
       systemctl status --no-pager ollama open-webui
     '')
   ];
+}
