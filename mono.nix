@@ -9,6 +9,7 @@
       timeout = 0; # Hold [SPACE] when booting to boot the generation menu.
     };
     kernelPackages = pkgs.linuxPackages_zen; # Kernel.
+    kernelParams = [ "amdgpu.dcdebugmask=0x10" ];
     kernelModules = [ "kvm-amd" ]; # Replace 'amd' w/ 'intel' if you've got Intel CPU.
   };
 
