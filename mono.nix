@@ -174,12 +174,19 @@
   # Programs enable.
   programs = {
     firefox.enable = true;
-    steam.enable = true;
     virt-manager.enable = true;
     gamemode.enable = true;
     obs-studio = {
       enable = true;
       enableVirtualCamera = true;
+    };
+    gamescope = {
+      enable = true;
+      capSysNice = true; # ważne dla płynności i priorytetu wątku
+    };
+    steam = {
+      enable = true;
+      gamescopeSession.enable = true; # opcjonalnie, jeśli chcesz też tryb Big Picture / SteamOS w menu logowania
     };
   };
 
