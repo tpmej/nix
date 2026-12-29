@@ -68,7 +68,6 @@
 
         topgrade
 
-        @echo off
         sudo git add -A
         sudo git commit --allow-empty -q -m "update $(date '+%Y-%m-%d %H:%M')"
       '')
